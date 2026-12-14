@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Joseph | Frontend Developer</title>
+<meta name="description" content="Samuel Joseph, Frontend Developer based in Lagos, Nigeria. React.js, JavaScript, Tailwind and MUI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ee; --surface:#f2ebdd; --text:#2a2118; --muted:#6b5d4d;
+  --line:#e0d5c2; --accent:#a85630; --on-accent:#fff;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#14110f; --surface:#1e1915; --text:#efe7da; --muted:#a89a88;
+  --line:#33291f; --accent:#e2935e; --on-accent:#14110f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;transition:background .3s,color .3s}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.5rem 0}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:700}
+h2{font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:2rem}
+h2 small{display:block;font-family:var(--mono);font-size:.75rem;font-weight:500;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+h3{font-size:1.25rem}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.15rem;text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:1.5rem;list-style:none}
+nav a{text-decoration:none;font-size:.92rem;color:var(--muted);transition:color .2s}
+nav a:hover,nav a.on{color:var(--accent)}
+.tools{display:flex;gap:.5rem;align-items:center}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+.icon-btn:hover{border-color:var(--accent)}
+#menu{display:none}
+@media(max-width:760px){
+  #menu{display:block}
+  nav{position:absolute;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}
+  nav li a{display:block;padding:.7rem 0}
+}
+
+/* hero */
+.hero{padding-top:8rem}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.3fr 1fr}}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.6rem,9vw,4.6rem);margin-bottom:1rem}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:34rem;margin-bottom:1.75rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--accent);transition:transform .2s,background .2s}
+.btn.fill{background:var(--accent);color:var(--on-accent)}
+.btn.line{color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+
+/* photo slots */
+.ph{position:relative;background:var(--surface);border:1px dashed var(--line);border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph span{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-align:center;padding:1rem}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait{aspect-ratio:4/5;max-width:380px;width:100%;justify-self:center}
+
+/* timeline / cards */
+.item{border-left:2px solid var(--line);padding:0 0 2rem 1.5rem;position:relative}
+.item::before{content:"";position:absolute;left:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.item .when{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:.25rem 0 .75rem}
+.item .role{color:var(--accent);font-style:italic}
+ul.dots{list-style:none;margin:.5rem 0 1rem}
+ul.dots li{position:relative;padding-left:1.2rem;margin:.35rem 0;color:var(--muted)}
+ul.dots li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.label{font-weight:700;margin-top:1rem}
+
+.projects{display:grid;gap:1.5rem}
+@media(min-width:900px){.projects{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.75rem;display:flex;flex-direction:column}
+.card h3{margin-bottom:.2rem}
+.card .tag{font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-bottom:1rem}
+.card p{color:var(--muted);margin-bottom:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 1rem}
+.chip{font-family:var(--mono);font-size:.74rem;padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+details{border-top:1px solid var(--line);padding:.8rem 0}
+details summary{cursor:pointer;font-weight:500}
+details summary:hover{color:var(--accent)}
+details p{margin:.6rem 0 0;font-size:.95rem}
+details p b{color:var(--text)}
+.card .link{margin-top:auto;padding-top:1rem}
+.card .link a{color:var(--accent);font-weight:500}
+
+/* skills */
+.skills{display:grid;gap:1.5rem}
+@media(min-width:760px){.skills{grid-template-columns:1fr 1fr}}
+.box{border:1px solid var(--line);border-radius:18px;padding:1.5rem;background:var(--surface)}
+.box h3{margin-bottom:1rem}
+.row{display:flex;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:first-of-type{border-top:0}
+.row b{min-width:110px}
+.row span{color:var(--muted)}
+
+.two{display:grid;gap:1.5rem}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+
+/* gallery */
+.gallery{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.gallery .ph{aspect-ratio:1;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-height:90vh;border-radius:12px}
+
+/* contact */
+.contact{display:grid;gap:1rem}
+@media(min-width:760px){.contact{grid-template-columns:repeat(3,1fr)}}
+.contact a{display:block;border:1px solid var(--line);border-radius:18px;padding:1.25rem;text-decoration:none;background:var(--surface);transition:border-color .2s,transform .2s}
+.contact a:hover{border-color:var(--accent);transform:translateY(-3px)}
+.contact small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+.contact span{word-break:break-all}
+footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--muted);font-size:.88rem}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#home" class="logo">Samuel<span>.</span>Joseph</a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="theme" aria-label="Toggle theme">◐</button>
+      <button class="icon-btn" id="menu" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Lagos, Nigeria</p>
+      <h1>Samuel Joseph</h1>
+      <p class="lead">Frontend Developer. I build and maintain React.js applications with better load speed and user engagement.</p>
+      <div class="btns">
+        <a class="btn fill" href="#projects">See my work</a>
+        <a class="btn line" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <!-- PHOTO 1: save your picture as photo1.jpg -->
+    <figure class="ph portrait"><span>photo1.jpg<br>(your portrait)</span><img data-p="0" alt="Samuel Joseph"></figure>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="rv"><small>01 / Experience</small>Where I have worked</h2>
+    <div class="item rv">
+      <h3>XibFnx Solutions, Lagos Nigeria</h3>
+      <p class="role">Frontend Developer</p>
+      <p class="when">May 2024 - Jan 2026</p>
+      <p class="muted">Built and maintained React.js applications with improved load speed and user engagement.</p>
+      <p class="label">Responsibilities</p>
+      <ul class="dots">
+        <li>Built and maintained responsive web applications using React.js, improving user experience and interface performance</li>
+        <li>Integrated frontend applications with REST APIs using Axios for seamless data flow</li>
+        <li>Collaborated with designers and stakeholders to deliver intuitive and user-friendly interfaces</li>
+        <li>Implemented state management using React Hooks and Context API for better scalability and maintainability</li>
+        <li>Optimized application performance, reducing load time and improving cross-browser compatibility</li>
+      </ul>
+      <p class="label">Achievements</p>
+      <ul class="dots">
+        <li>Improved platform uptime through debugging and performance optimization</li>
+        <li>Reduced cloud resource usage by optimizing application structure and API calls</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--surface)">
+  <div class="wrap">
+    <h2 class="rv"><small>02 / Projects</small>Things I have built</h2>
+    <div class="projects" id="projectList"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="rv"><small>03 / Skills</small>What I work with</h2>
+    <div class="skills">
+      <div class="box rv">
+        <h3>Hard Skills</h3>
+        <div class="row"><b>Frontend</b><span>React, JavaScript, Tailwind, MUI</span></div>
+        <div class="row"><b>Backend</b><span>Node.js, REST APIs</span></div>
+        <div class="row"><b>Tools</b><span>Git, Axios, Zod</span></div>
+        <div class="row"><b>Concepts</b><span>Responsive design, performance optimization</span></div>
+        <div class="row"><b>Unit Testing</b><span>Jest</span></div>
+      </div>
+      <div class="box rv">
+        <h3>Soft Skills</h3>
+        <div class="chips">
+          <span class="chip">Communication</span>
+          <span class="chip">Team Leadership</span>
+          <span class="chip">Problem-solving</span>
+          <span class="chip">Team collaboration</span>
+        </div>
+        <h3 style="margin-top:1.5rem">Languages</h3>
+        <div class="chips">
+          <span class="chip">English</span>
+          <span class="chip">Igbo</span>
+          <span class="chip">Yoruba</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="background:var(--surface)">
+  <div class="wrap">
+    <h2 class="rv"><small>04 / Education</small>Where I studied</h2>
+    <div class="two">
+      <div class="item rv">
+        <h3>OSD College, Lagos Nigeria</h3>
+        <p class="role">Diploma, Computer Science</p>
+        <p class="when">May 2020 - August 2021</p>
+        <p class="muted">Focused on computer Hardware and Software.</p>
+        <p class="label">Relevant Skills</p>
+        <ul class="dots"><li>Computer Literacy</li></ul>
+      </div>
+      <div class="item rv">
+        <h3>OSD College, Lagos Nigeria</h3>
+        <p class="role">Certificate of Completion, Desktop Publishing</p>
+        <p class="when">Feb 2023 - July 2023</p>
+        <p class="muted">Focused on computer Application Softwares.</p>
+        <p class="label">Relevant Skills</p>
+        <ul class="dots"><li>Ms Word</li><li>Corel Draw</li><li>Power Point</li><li>Adobe PhotoShop</li><li>Excel</li></ul>
+      </div>
+    </div>
+    <div class="box rv" style="margin-top:1rem;background:var(--bg)">
+      <h3>Awards</h3>
+      <p>Best Student Mathematics <span class="muted">· M.U.C.O.S.A Talent Hunt 2016</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2 class="rv"><small>05 / Gallery</small>Me and friends</h2>
+    <div class="gallery rv">
+      <!-- PHOTOS 2 to 6: save as photo2.jpg ... photo6.jpg in the same folder as index.html -->
+      <figure class="ph"><span>photo2.jpg</span><img data-p="1" alt="Samuel Joseph photo 2" loading="lazy"></figure>
+      <figure class="ph"><span>photo3.jpg</span><img data-p="2" alt="Samuel Joseph photo 3" loading="lazy"></figure>
+      <figure class="ph"><span>photo4.jpg</span><img data-p="3" alt="Samuel Joseph photo 4" loading="lazy"></figure>
+      <figure class="ph"><span>photo5.jpg</span><img data-p="4" alt="Samuel Joseph photo 5" loading="lazy"></figure>
+      <figure class="ph"><span>photo6.jpg</span><img data-p="5" alt="Samuel Joseph photo 6" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--surface)">
+  <div class="wrap">
+    <h2 class="rv"><small>06 / Contact</small>Get in touch</h2>
+    <div class="contact rv">
+      <a href="mailto:samueljoseph199515@gmail.com"><small>Email</small><span>samueljoseph199515@gmail.com</span></a>
+      <a href="tel:+2348125790907"><small>Phone</small><span>+234 812 579 0907</span></a>
+      <a href="https://wa.me/2348125790907" target="_blank" rel="noopener"><small>WhatsApp</small><span>+234 812 579 0907</span></a>
+      <a href="https://linkedin.com/in/samueljoseph-0binna1995/" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/samueljoseph-0binna1995</span></a>
+      <a href="https://github.com/Sarmiz1/" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/Sarmiz1</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="year"></span> Samuel Joseph</footer>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+// ===== YOUR PHOTOS: replace each link between the quotes =====
+const PHOTOS = [
+  "photo1.jpg",   // portrait at the top
+  "photo2.jpg",   // gallery
+  "photo3.jpg",   // gallery
+  "photo4.jpg",   // gallery
+  "photo5.jpg",   // gallery
+  "photo6.jpg"    // gallery
+];
+// ===== end of photos =====
+
+document.querySelectorAll("img[data-p]").forEach(img => {
+  const u = PHOTOS[img.dataset.p];
+  if (!u) return img.remove();
+  img.addEventListener("error", () => img.remove());
+  img.src = u;
+});
+
+const projects = [
+  {
+    name: "Woosho",
+    tag: "E-Commerce Platform",
+    intro: [
+      "A fully responsive e-commerce web application built with React, Tailwind CSS and REST APIs. Users can browse products, search for items, view product details, add items to a cart and go through a checkout flow.",
+      "The project focuses on a smooth user experience with dynamic UI updates and efficient state management using React Context."
+    ],
+    features: [
+      "Product listing and dynamic rendering from API",
+      "Search functionality for filtering products",
+      "Product details page with image, description and pricing",
+      "Add-to-cart system with real-time updates",
+      "Cart management (update quantity, remove items)",
+      "Checkout navigation flow",
+      "Fully responsive UI (mobile + desktop)"
+    ],
+    problems: [
+      ["State management complexity", "Cart data stayed inconsistent across the product page, cart page and checkout.", "Used React Context API for global state so every component can read and update the cart in real time without prop drilling."],
+      ["API integration and data fetching", "Async API calls and data loading were breaking the UI.", "Used async/await with proper error handling, reusable API functions and loading states through conditional rendering."],
+      ["Responsive design issues", "Product cards, buttons and layout broke or overlapped on smaller screens.", "Used Tailwind CSS responsive utilities (sm, md, lg) with flexible grid and flexbox layouts."],
+      ["Cart persistence", "Cart data reset whenever the page refreshed.", "Added a state persistence strategy (local storage or re-fetch logic) to keep the cart across sessions."],
+      ["Performance optimization", "Slow initial load and re-rendering issues hurt the experience.", "Optimized component structure, reduced unnecessary re-renders, applied efficient state updates and lazy loaded components where it helped."],
+      ["Deployment challenges (AWS)", "Deploying to AWS Elastic Beanstalk failed from missing server configuration and an incorrect build setup.", "Configured the build process and made sure the static build was served correctly in a production-ready environment."]
+    ],
+    shows: [
+      "Strong understanding of React fundamentals and component architecture",
+      "Ability to build real-world applications, not just tutorials",
+      "Experience with API integration and async data handling",
+      "Knowledge of responsive UI/UX design",
+      "Problem-solving skills in debugging layout, state and deployment issues"
+    ],
+    stack: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS", "Framer Motion", "GSAP", "React Context API", "REST APIs", "Node.js", "axios", "supabase", "AWS Elastic Beanstalk"],
+    url: "http://woosho.com", label: "woosho.com"
+  },
+  {
+    name: "CoinVerse",
+    tag: "Crypto Tracking Website",
+    intro: [
+      "A responsive cryptocurrency dashboard that shows real-time market data, including prices, trends and market performance of various digital assets. It fetches live data from external APIs and presents it in a clean, interactive interface."
+    ],
+    features: [
+      "Real-time cryptocurrency price tracking",
+      "Search functionality for filtering coins",
+      "Dynamic data rendering from external APIs",
+      "Clean and responsive UI (mobile + desktop)",
+      "Interactive UI updates based on user input",
+      "Efficient state management for live data"
+    ],
+    problems: [
+      ["API rate limits and data fetching", "Fetching real-time data caused delays and risked hitting API limits when requesting many coins at once.", "Batched and selected requests, built reusable fetch functions and used conditional rendering to prevent UI crashes."],
+      ["Handling real-time updates", "Data had to update often without excessive re-renders or performance issues.", "Managed state with React hooks, structured components properly and updated only the parts of the UI that needed it."],
+      ["Responsive layout issues", "Charts, tables and coin lists broke or overlapped on smaller screens.", "Used MUI responsive utilities (sm, md, lg) with grid and flex layouts so components adapt across screen sizes."],
+      ["Search and filtering performance", "Filtering large datasets caused lag.", "Wrote efficient filtering logic, limited dataset size where necessary and optimized rendering of the filtered results."],
+      ["Data visualization", "Complex data like prices and trends was hard to read.", "Structured the UI into reusable components with a clean layout hierarchy focused on readability."],
+      ["Deployment on Vercel", "Needed a smooth deployment with good production performance.", "Deployed on Vercel, optimized build and asset loading and checked responsiveness and performance across devices."]
+    ],
+    shows: [
+      "Strong understanding of API integration and async data handling",
+      "Ability to build real-time, data-driven applications",
+      "Experience with React state management and performance optimization",
+      "Skill in responsive UI design and layout problem-solving",
+      "Ability to handle real-world constraints (API limits, performance)"
+    ],
+    stack: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Recharts", "Chart.js", "Material UI (MUI)", "REST APIs", "Axios", "Zod", "Vercel"],
+    url: "https://coinverse-seven.vercel.app/", label: "coinverse-seven.vercel.app"
+  }
+];
+
+const list = document.getElementById("projectList");
+list.innerHTML = projects.map(p => `
+  <article class="card rv">
+    <h3>${p.name}</h3>
+    <p class="tag">${p.tag}</p>
+    ${p.intro.map(t => `<p>${t}</p>`).join("")}
+    <p class="label">Key features</p>
+    <ul class="dots">${p.features.map(f => `<li>${f}</li>`).join("")}</ul>
+    <p class="label">Tech stack</p>
+    <div class="chips">${p.stack.map(s => `<span class="chip">${s}</span>`).join("")}</div>
+    <details>
+      <summary>Problems faced and how I solved them</summary>
+      ${p.problems.map((x, i) => `<p><b>${i + 1}. ${x[0]}</b><br><b>Problem:</b> ${x[1]}<br><b>Solution:</b> ${x[2]}</p>`).join("")}
+    </details>
+    <details>
+      <summary>What this project shows</summary>
+      <ul class="dots">${p.shows.map(s => `<li>${s}</li>`).join("")}</ul>
+    </details>
+    <div class="link"><a href="${p.url}" target="_blank" rel="noopener">${p.label} ↗</a></div>
+  </article>`).join("");
+
+// theme
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark"; } catch (e) {}
+document.getElementById("theme").onclick = () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+};
+
+// mobile menu
+const nav = document.getElementById("nav");
+document.getElementById("menu").onclick = () => nav.classList.toggle("open");
+nav.addEventListener("click", e => { if (e.target.tagName === "A") nav.classList.remove("open"); });
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+// active nav link
+const links = [...document.querySelectorAll("nav a")];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+
+// lightbox
+const lb = document.getElementById("lb");
+document.querySelectorAll(".gallery img").forEach(img => img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.classList.add("on"); }));
+lb.onclick = () => lb.classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
